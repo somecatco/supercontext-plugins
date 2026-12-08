@@ -13,7 +13,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "SuperContext",
-    "shortDescription": "Keep your work contexts up to date",
+    "shortDescription": "Keep work contexts up to date",
     "longDescription": "SuperContext is a Mac app that organizes your work by context. With this plugin, your agent finds or opens the context for the work it is doing, records what it is doing, and closes it when the work is done. Ask what you did yesterday or where you left off, and it answers from your contexts, notes, and activities. Requires the SuperContext Mac app.",
     "developerName": "somecat",
     "category": "Productivity",
@@ -24,7 +24,6 @@
     "defaultPrompt": ["What did I work on yesterday?", "Where did I leave off on this issue?"],
     "brandColor": "#0A6CDF",
     "composerIcon": "./assets/icon.svg",
-    "logo": "./assets/logo.png",
-    "screenshots": []
+    "logo": "./assets/logo.png"
   }
 }

@@ -11,6 +11,8 @@ The tool names below are the base names. Depending on how SuperContext was conne
 
 ## When the tools are missing
 
+Some agents list tools by name only and load them on demand. If SuperContext tools are listed that way, load them before deciding they are missing.
+
 If no SuperContext tools are available, do not try to record or look up work. Check whether `/Applications/SuperContext.app` exists.
 
 - **Not installed:** Tell the user that this needs the SuperContext Mac app, and point them to the download page at https://trysupercontext.com. Once they install and open it, the tools work from a new session. Do not download or install it yourself.
@@ -20,18 +22,25 @@ Then carry on with the user's task without SuperContext. Mention this once per s
 
 ## Recording your work
 
-Use one context per piece of work the user gave you. Do not create separate contexts for each step or subagent.
+Use one context per piece of work the user gave you, not one per step. If you are a subagent, leave contexts to the main agent: do not start, reopen, update, or close them.
+
+Questions about past work or about SuperContext itself only read data. Do not start, reopen, or update a context for them; see [Looking back](#looking-back).
 
 ### Starting
 
-1. Find a context for the same work with `list_contexts`, passing `status` `all` so closed contexts are included. Pass the issue key (such as `ENG-12`) or a distinctive word from the task as `query`.
-2. `query` matches part of a name, so `ENG-12` also finds `ENG-120`. Treat a context as the same work only when its name contains the whole issue key.
-3. Then:
-   - **One match, closed:** reopen it with `reopen_context`.
-   - **One match, open:** use it as is.
-   - **No match:** create one with `start_context`. Put the issue key and a short title in `name` (such as `ENG-12 Add settings shortcut`) and one sentence in `about`. Pass `project` only when the repository or the request makes it certain; look up names with `list_projects`.
-   - **Several matches:** do not pick one. Tell the user which ones you found and ask.
-4. For work that will not end in a clear "done", such as a question or quick research, pass `pinned` `false` so the context can close on its own as time passes.
+1. Find a context for the same work with `list_contexts`, passing `status` `all` so closed contexts are included and `limit` `200` so older ones are not cut off. Pass the issue key (such as `ENG-12`) as `query`, or a distinctive word from the task when there is no issue key. `query` matches part of a context's name or about.
+2. Decide which results are the same work:
+   - **With an issue key:** only contexts whose name contains the key as a whole word and no other issue key. `ENG-12` matches `ENG-12 Fix login` but not `ENG-120 Add export` or `ENG-11, ENG-12 triage`.
+   - **Without an issue key:** only a context whose name, and about when it has one, clearly describe the same work. Sharing a word is not enough.
+3. If several contexts match, narrow them down in this order:
+   1. With an issue key, keep only those whose name starts with the key, if any do.
+   2. If more than one is left and exactly one of them is open, keep that one.
+   3. If more than one is still left, do not pick. Tell the user which ones you found and ask which to use. Keep working meanwhile, and continue with step 4 once they answer; if none fits, start a new one.
+4. Then:
+   - **The match is closed:** reopen it with `reopen_context`.
+   - **The match is open:** use it as is.
+   - **No match:** create one with `start_context`. Put the issue key, if any, and a short title in `name` (such as `ENG-12 Add settings shortcut`) and one sentence in `about`. Pass `project` only when the repository or the request makes it certain; look up names with `list_projects`.
+5. For work that will not end in a clear "done", such as quick research or an investigation, pass `pinned` `false` when you start or reopen the context, so it can close on its own as time passes.
 
 ### While working
 
@@ -58,8 +67,9 @@ Do these only when the user asks for them in the conversation or in their instru
 
 Dates are `YYYY-MM-DD` in the Mac's time zone, and times are rounded to minutes.
 
-- **What did I work on (today, yesterday, this week)?** Use `list_contexts` with `from` and `to` for the period. For time spent on a day, add `get_day_stats`.
-- **Where did I leave off on something?** Find the context with `list_contexts` (`status` `all`), then read `list_context_notes` and `get_context`.
+- **What did I work on (today, yesterday, this week)?** Use `list_contexts` with `from` and `to` for the period and `limit` `200`. It returns the most recently active contexts first, so if you get back as many as the limit, query one day at a time.
+- **How long did it take?** SuperContext counts time per day: `get_day_stats` gives every context's minutes on one day, and `get_context` gives one context's `spent_minutes` on one day. For a longer period or a context's total, add up the days and say which days the total covers; a context can hold activity from before its `created_at`. Do not estimate time from the gap between `created_at` and `last_activity_at`.
+- **Where did I leave off on something?** Find the context with steps 1 and 2 of [Starting](#starting) and the narrowing in step 3. If several are still left, list them and ask which one. Only read: do not start, reopen, or update a context. Then read `list_context_notes` and `get_context`.
 - **What exactly did I do during a day?** Use `list_activities`. A day can have hundreds of activities, so page through them with `offset` and `limit`.
 
-Answer in the user's language. Summarize: name each context, how long it took, and its last `doing`. Do not paste raw tool output.
+Answer in the user's language. Summarize: name each context, its time spent when you have it, and its last `doing`. Do not paste raw tool output.
