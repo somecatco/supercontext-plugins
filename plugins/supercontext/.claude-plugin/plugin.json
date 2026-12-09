@@ -1,0 +1,13 @@
+{
+  "name": "supercontext",
+  "version": "0.1.0",
+  "description": "Connect your agent to SuperContext so it keeps the context for your work up to date and can tell you what you did and where you left off.",
+  "author": {
+    "name": "somecat",
+    "url": "https://trysupercontext.com"
+  },
+  "homepage": "https://trysupercontext.com",
+  "repository": "https://github.com/somecatco/supercontext-plugins",
+  "license": "MIT",
+  "keywords": ["supercontext", "context", "focus", "time-tracking", "work-log", "mcp"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "supercontext",
+  "description": "SuperContext plugins for coding agents",
+  "owner": {
+    "name": "somecat",
+    "url": "https://trysupercontext.com"
+  },
+  "plugins": [
+    {
+      "name": "supercontext",
+      "source": "./plugins/supercontext",
+      "description": "Connect your agent to SuperContext so it keeps the context for your work up to date and can tell you what you did and where you left off.",
+      "category": "productivity",
+      "homepage": "https://trysupercontext.com"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SuperContext"
+  short_description: "Keep work contexts up to date"
+  default_prompt: "What did I work on yesterday?"

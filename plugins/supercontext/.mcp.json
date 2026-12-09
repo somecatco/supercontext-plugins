@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "supercontext": {
+      "command": "/Applications/SuperContext.app/Contents/MacOS/supercontext-mcp"
+    }
+  }
+}
